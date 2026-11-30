@@ -9,27 +9,32 @@ public static partial class ResultExtensions
     /// <summary> . </summary>
     public static async Task<Result<TU>> Map<T, TU>(this Result<T> result, Func<T, Task<TU>> mapper)
     {
-        return result.IsSuccess
-            ? Result.Success(await mapper(result.Value))
-            : Result.Failure<TU>(result.Messages);
+        if (result.IsFailure)
+            return Result<TU>.Create(result.Messages);
+
+        return Result<TU>.Create(await mapper(result.HasValue ? result.Value : default!), result.Messages);
     }
 
     /// <summary> . </summary>
     public static async Task<Result<TU>> Map<T, TU>(this Task<Result<T>> resultTask, Func<T, TU> mapper)
     {
         var result = await resultTask;
-        return result.IsSuccess
-            ? Result.Success(mapper(result.Value))
-            : Result.Failure<TU>(result.Messages);
+
+        if (result.IsFailure)
+            return Result<TU>.Create(result.Messages);
+
+        return Result<TU>.Create(mapper(result.HasValue ? result.Value : default!), result.Messages);
     }
 
     /// <summary> . </summary>
     public static async Task<Result<TU>> Map<T, TU>(this Task<Result<T>> resultTask, Func<T, Task<TU>> mapper)
     {
         var result = await resultTask;
-        return result.IsSuccess
-            ? Result.Success(await mapper(result.Value))
-            : Result.Failure<TU>(result.Messages);
+
+        if (result.IsFailure)
+            return Result<TU>.Create(result.Messages);
+
+        return Result<TU>.Create(await mapper(result.HasValue ? result.Value : default!), result.Messages);
     }
 }
 

@@ -1,23 +1,33 @@
 ﻿namespace SharedKernel.Domain.RailwayOrientedProgramming;
 
-/// <summary> . </summary>
+/// <summary> Es el operador más importante de ROP. Recibe una función que devuelve otro Result. </summary>
 // ReSharper disable once PartialTypeWithSinglePart
 public static partial class ResultExtensions
 {
-    /// <summary> . </summary>
+    /// <summary>
+    /// Executes the next operation if the result is successful,
+    /// preserving all messages.
+    /// </summary>
     public static Result<TU> Bind<T, TU>(this Result<T> result, Func<T, Result<TU>> predicate)
     {
-        return result.IsSuccess
-            ? predicate(result.Value)
-            : Result.Failure<TU>(result.Messages);
+        if (result.IsFailure)
+            return Result<TU>.Create(result.Messages);
+
+        var next = predicate(result.Value);
+
+        var messages = result.Messages.Concat(next.Messages);
+
+        return next.IsFailure
+            ? Result<TU>.Create(messages)
+            : Result<TU>.Create(next.Value, messages);
     }
 
-    /// <summary> . </summary>
+    /// <summary> Es el operador más importante de ROP. Recibe una función que devuelve otro Result. </summary>
     public static Result<TU> TryBind<T, TU>(this Result<T> result, Func<T, TU> predicate,
         Func<Exception, Result<TU>>? capture = default, Action? finallyFunc = default)
     {
-        if (!result.IsSuccess)
-            return Result.Failure<TU>(result.Messages);
+        if (result.IsFailure)
+            return Result<TU>.Create(result.Messages);
 
         Result<TU> resultError;
         try
@@ -26,7 +36,7 @@ public static partial class ResultExtensions
         }
         catch (Exception ex)
         {
-            resultError = capture?.Invoke(ex) ?? Result.Failure<TU>(Error.Create(ex.Message));
+            resultError = capture?.Invoke(ex) ?? Result<TU>.Create([Error.Create(ex.Message)]);
         }
         finally
         {
@@ -36,13 +46,13 @@ public static partial class ResultExtensions
         return resultError;
     }
 
-    /// <summary> . </summary>
+    /// <summary> Es el operador más importante de ROP. Recibe una función que devuelve otro Result. </summary>
     public static Result<TU> TryBind<T, TU, TException>(this Result<T> result, Func<T, TU> predicate,
         Func<TException, Result<TU>> captureCustom, Func<Exception, Result<TU>>? capture = default,
         Action? finallyFunc = default) where TException : Exception
     {
         if (!result.IsSuccess)
-            return Result.Failure<TU>(result.Messages);
+            return Result<TU>.Create(result.Messages);
 
         Result<TU> resultError;
         try
@@ -55,7 +65,7 @@ public static partial class ResultExtensions
         }
         catch (Exception ex)
         {
-            resultError = capture?.Invoke(ex) ?? Result.Failure<TU>(Error.Create(ex.Message));
+            resultError = capture?.Invoke(ex) ?? Result<TU>.Create([Error.Create(ex.Message)]);
         }
         finally
         {

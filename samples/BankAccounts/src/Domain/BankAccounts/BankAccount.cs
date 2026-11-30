@@ -30,9 +30,9 @@ internal class BankAccount : AggregateRoot<BankAccountId>
         Result
             .Create(owner)
             .Ensure(o => o == default! || new AtLeast18YearsOldSpec(now).SatisfiedBy().Compile()(o),
-                Error.Create(BankAccountErrors.AtLeast18YearsOld, nameof(owner)))
-            .EnsureAppendError(_ => initialMovement == default! || initialMovement.Amount > 0,
-                Error.Create(BankAccountErrors.QuantityCannotBeNegative, nameof(initialMovement)))
+                () => Error.Create(BankAccountErrors.AtLeast18YearsOld, nameof(owner)))
+            .EnsureAppend(_ => initialMovement == default! || initialMovement.Amount > 0,
+                () => Error.Create(BankAccountErrors.QuantityCannotBeNegative, nameof(initialMovement)))
             .Map(_ => new BankAccount(id, accountNumber, owner, initialMovement))
             .Tap(bankAccount => bankAccount.Record(new BankAccountCreated(bankAccount.Id.Value.ToString()!)));
 
@@ -47,16 +47,16 @@ internal class BankAccount : AggregateRoot<BankAccountId>
     public Result<Unit> WithdrawMoney(Guid id, string concept, decimal quantity, DateTime date) =>
         Result
             .Create(Unit.Value)
-            .Ensure(_ => quantity > 0, Error.Create(BankAccountErrors.QuantityCannotBeNegative, nameof(quantity)))
-            .EnsureAppendError(_ => !new IsTheBankAccountOverdrawn().SatisfiedBy().Compile()(this),
-                Error.Create(BankAccountErrors.OverdraftBankAccount))
+            .Ensure(_ => quantity > 0, () => Error.Create(BankAccountErrors.QuantityCannotBeNegative, nameof(quantity)))
+            .EnsureAppend(_ => !new IsTheBankAccountOverdrawn().SatisfiedBy().Compile()(this),
+                () => Error.Create(BankAccountErrors.OverdraftBankAccount))
             .Tap(_ => _movements.Add(Movement.Create(id, concept, -quantity, date).Value));
 
     public Result<Unit> MakeDeposit(Guid id, string concept, decimal quantity, DateTime date)
     {
         var movement = Result
             .Create(Unit.Value)
-            .Ensure(_ => quantity > 0, Error.Create(BankAccountErrors.QuantityCannotBeNegative, nameof(quantity)))
+            .Ensure(_ => quantity > 0, () => Error.Create(BankAccountErrors.QuantityCannotBeNegative, nameof(quantity)))
             .Bind(_ => Movement.Create(id, concept, quantity, date))
             .Tap(movement => _movements.Add(movement));
 

@@ -11,9 +11,9 @@ public static partial class ResultExtensions
     {
         var result = await resultTask;
         if (!result.IsFailure && !result2.IsFailure)
-            return Result.Success(new Tuple<T1, T2>(result.Value, result2.Value));
+            return Result<Tuple<T1, T2>>.Create(new Tuple<T1, T2>(result.Value, result2.Value));
 
-        return Result.Failure<Tuple<T1, T2>>(result.Messages.Concat(result2.Messages));
+        return Result<Tuple<T1, T2>>.Create(result.Messages.Concat(result2.Messages));
     }
 
     /// <summary> . </summary>
@@ -22,9 +22,9 @@ public static partial class ResultExtensions
     {
         var result = await resultTask;
         if (!result.IsFailure && !result2.IsFailure && !result3.IsFailure)
-            return Result.Success(new Tuple<T1, T2, T3>(result.Value, result2.Value, result3.Value));
+            return Result<Tuple<T1, T2, T3>>.Create(new Tuple<T1, T2, T3>(result.Value, result2.Value, result3.Value));
 
-        return Result.Failure<Tuple<T1, T2, T3>>(result.Messages.Concat(result2.Messages).Concat(result3.Messages));
+        return Result<Tuple<T1, T2, T3>>.Create(result.Messages.Concat(result2.Messages).Concat(result3.Messages));
     }
 
     /// <summary> . </summary>
@@ -34,11 +34,11 @@ public static partial class ResultExtensions
         var result = await resultTask;
         if (!result.IsFailure && !result2.IsFailure && !result3.IsFailure && !result4.IsFailure)
         {
-            return Result.Success(new Tuple<T1, T2, T3, T4>(result.Value, result2.Value, result3.Value,
+            return Result<Tuple<T1, T2, T3, T4>>.Create(new Tuple<T1, T2, T3, T4>(result.Value, result2.Value, result3.Value,
                 result4.Value));
         }
 
-        return Result.Failure<Tuple<T1, T2, T3, T4>>(result.Messages.Concat(result2.Messages).Concat(result3.Messages)
+        return Result<Tuple<T1, T2, T3, T4>>.Create(result.Messages.Concat(result2.Messages).Concat(result3.Messages)
             .Concat(result4.Messages));
     }
 
@@ -49,10 +49,10 @@ public static partial class ResultExtensions
     {
         var result = await resultTask;
         if (!result.IsFailure && !result2.IsFailure && !result3.IsFailure && !result4.IsFailure && !result5.IsFailure)
-            return Result.Success(new Tuple<T1, T2, T3, T4, T5>(result.Value, result2.Value, result3.Value,
+            return Result<Tuple<T1, T2, T3, T4, T5>>.Create(new Tuple<T1, T2, T3, T4, T5>(result.Value, result2.Value, result3.Value,
                 result4.Value, result5.Value));
 
-        return Result.Failure<Tuple<T1, T2, T3, T4, T5>>(result.Messages.Concat(result2.Messages).Concat(result3.Messages)
+        return Result<Tuple<T1, T2, T3, T4, T5>>.Create(result.Messages.Concat(result2.Messages).Concat(result3.Messages)
             .Concat(result4.Messages).Concat(result5.Messages));
     }
 }

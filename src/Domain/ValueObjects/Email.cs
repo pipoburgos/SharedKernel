@@ -28,7 +28,7 @@ public class Email : ValueObject<Email>
     public static Result<Email> CreateResult(string value) =>
         Result
             .Create(value)
-            .EnsureAppendError(
+            .EnsureAppend(
                 v => string.IsNullOrWhiteSpace(v) || v.Contains("@"),
                 Error.Create("Invalid email", nameof(Email)))
             .Map(_ => new Email(value));

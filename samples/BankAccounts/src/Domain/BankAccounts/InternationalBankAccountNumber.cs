@@ -21,21 +21,21 @@ public class InternationalBankAccountNumber : ValueObject<InternationalBankAccou
     public static Result<InternationalBankAccountNumber> Create(string countryCheckDigit, string entityCode,
         string officeNumber, string controlDigit, string accountNumber) =>
         Result.Create<InternationalBankAccountNumber>(default!)
-            .EnsureAppendError(
+            .EnsureAppend(
                 _ => !string.IsNullOrWhiteSpace(countryCheckDigit),
-                Error.Create($"'{nameof(CountryCheckDigit)}' must not be empty.", nameof(CountryCheckDigit)))
-            .EnsureAppendError(
+                () => Error.Create($"'{nameof(CountryCheckDigit)}' must not be empty.", nameof(CountryCheckDigit)))
+            .EnsureAppend(
                 _ => !string.IsNullOrWhiteSpace(entityCode),
-                Error.Create($"'{nameof(EntityCode)}' must not be empty.", nameof(EntityCode)))
-            .EnsureAppendError(
+                () => Error.Create($"'{nameof(EntityCode)}' must not be empty.", nameof(EntityCode)))
+            .EnsureAppend(
                 _ => !string.IsNullOrWhiteSpace(officeNumber),
-                Error.Create($"'{nameof(OfficeNumber)}' must not be empty.", nameof(OfficeNumber)))
-            .EnsureAppendError(
+                () => Error.Create($"'{nameof(OfficeNumber)}' must not be empty.", nameof(OfficeNumber)))
+            .EnsureAppend(
                 _ => !string.IsNullOrWhiteSpace(controlDigit),
-                Error.Create($"'{nameof(ControlDigit)}' must not be empty.", nameof(ControlDigit)))
-            .EnsureAppendError(
+                () => Error.Create($"'{nameof(ControlDigit)}' must not be empty.", nameof(ControlDigit)))
+            .EnsureAppend(
                 _ => !string.IsNullOrWhiteSpace(accountNumber),
-                Error.Create($"'{nameof(AccountNumber)}' must not be empty.", nameof(AccountNumber)))
+                () => Error.Create($"'{nameof(AccountNumber)}' must not be empty.", nameof(AccountNumber)))
             .Map(_ => new InternationalBankAccountNumber(countryCheckDigit, entityCode, officeNumber, controlDigit,
                 accountNumber));
 
