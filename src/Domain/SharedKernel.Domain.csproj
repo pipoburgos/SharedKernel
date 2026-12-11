@@ -42,4 +42,20 @@
     </Compile>
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Update="Microsoft.AspNetCore.Components.Analyzers" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="Microsoft.DotNet.ApiCompat.Task" Version="11.0.101" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" />
+  </ItemGroup>
+
 </Project>
