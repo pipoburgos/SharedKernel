@@ -12,6 +12,7 @@
     <PackageReference Include="itext" Version="9.8.1.1" />
     <PackageReference Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.*" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
