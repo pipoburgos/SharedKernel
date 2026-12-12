@@ -3,9 +3,22 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
+
+  <!--
+    Las versiones se agrupan por TargetFramework para que un mismo paquete pueda usar
+    la version adecuada en cada plataforma. Al anadir un TargetFramework nuevo hay que
+    incluirlo en el grupo que corresponda para que NuGet encuentre su PackageVersion.
+    Las condiciones deben evaluar $(TargetFramework) directamente en el ItemGroup:
+    NuGet no resuelve correctamente estas condiciones si se pasan por una propiedad.
+  -->
+
+  <!-- Versiones comunes -->
   <ItemGroup>
+    <PackageVersion Include="Apache.NMS" Version="2.2.0" />
     <PackageVersion Include="Apache.NMS.ActiveMQ" Version="2.3.0" />
+    <PackageVersion Include="Asp.Versioning.Abstractions" Version="10.2.1" />
     <PackageVersion Include="Asp.Versioning.Http" Version="10.2.3" />
+    <PackageVersion Include="Asp.Versioning.Mvc" Version="10.2.1" />
     <PackageVersion Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
     <PackageVersion Include="AspNetCore.HealthChecks.Elasticsearch" Version="9.0.0" />
     <PackageVersion Include="AspNetCore.HealthChecks.MongoDb" Version="9.0.0" />
@@ -16,163 +29,214 @@
     <PackageVersion Include="AspNetCore.HealthChecks.SqlServer" Version="9.0.0" />
     <PackageVersion Include="AspNetCore.HealthChecks.System" Version="9.0.0" />
     <PackageVersion Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
+    <PackageVersion Include="AspNetCore.HealthChecks.UI.Core" Version="9.0.0" />
     <PackageVersion Include="AspNetCore.HealthChecks.Uris" Version="9.0.0" />
     <PackageVersion Include="AspNetCore.Reporting" Version="2.1.0" />
+    <PackageVersion Include="AspNetCore.ReportingServices" Version="2.1.1" />
     <PackageVersion Include="AsyncFixer" Version="2.1.0" />
     <PackageVersion Include="AsyncKeyedLock" Version="8.1.7" />
     <PackageVersion Include="Azure.Identity" Version="1.21.0" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageVersion Include="Castle.Core" Version="5.2.1" />
     <PackageVersion Include="Community.Microsoft.Extensions.Caching.PostgreSql" Version="6.0.2" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Dapper" Version="2.1.100" />
+    <PackageVersion Include="DistributedLock.Core" Version="1.0.9" />
     <PackageVersion Include="DistributedLock.FileSystem" Version="1.0.3" />
     <PackageVersion Include="DistributedLock.Mongo" Version="3.1.0" />
     <PackageVersion Include="DistributedLock.Postgres" Version="1.3.2" />
     <PackageVersion Include="DistributedLock.Redis" Version="1.1.1" />
     <PackageVersion Include="DistributedLock.SqlServer" Version="1.0.7" />
-    <PackageVersion Include="dotnetdbf" Version="7.0.1" />
-    <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="EFCore.NamingConventions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="DotNetDBF" Version="7.0.1" />
     <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="9.6.1" />
+    <PackageVersion Include="Elastic.Transport" Version="2.0.1" />
+    <PackageVersion Include="Enums.NET" Version="5.0.0" />
     <PackageVersion Include="FluentAssertions" Version="8.11.0" />
-    <PackageVersion Include="FluentValidation" Version="12.2.0" Condition="'$(TargetFramework)' == 'net10.0' or '$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="FluentValidation" Version="11.11.0" Condition="'$(TargetFramework)' != 'net10.0' and '$(TargetFramework)' != 'net11.0'" />
-    <PackageVersion Include="FluentValidation.AspNetCore" Version="11.3.0" />
-    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" Condition="'$(TargetFramework)' == 'net10.0' or '$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" Condition="'$(TargetFramework)' == 'net462' or '$(TargetFramework)' == 'net463' or '$(TargetFramework)' == 'net47' or '$(TargetFramework)' == 'net471' or '$(TargetFramework)' == 'net472' or '$(TargetFramework)' == 'net48' or '$(TargetFramework)' == 'net481' or '$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'" />
     <PackageVersion Include="Humanizer.Core" Version="3.0.10" />
     <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
     <PackageVersion Include="itext" Version="9.8.1.1" />
     <PackageVersion Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
+    <PackageVersion Include="itext.commons" Version="9.8.1.1" />
     <PackageVersion Include="MailKit" Version="5.1.0" />
     <PackageVersion Include="MassTransit" Version="9.3.0" />
+    <PackageVersion Include="MassTransit.Abstractions" Version="9.3.0" />
+    <PackageVersion Include="MathNet.Numerics.Signed" Version="5.0.0" />
     <PackageVersion Include="Meziantou.Analyzer" Version="3.0.353" />
     <PackageVersion Include="MicroElements.AspNetCore.OpenApi.FluentValidation" Version="7.3.3" />
     <PackageVersion Include="MicroElements.IsExternalInit" Version="1.1.0" />
+    <PackageVersion Include="MicroElements.OpenApi.FluentValidation" Version="7.3.3" />
     <PackageVersion Include="MicroElements.Swashbuckle.FluentValidation" Version="7.3.3" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.25" Condition="'$(TargetFramework)' == 'net6.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="7.0.11" Condition="'$(TargetFramework)' == 'net7.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.4" Condition="'$(TargetFramework)' == 'net8.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.ApplicationInsights" Version="3.2.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.Analyzers" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Connections.Abstractions" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.Cryptography.Internal" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.JsonPatch" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.25" Condition="'$(TargetFramework)' == 'net6.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="7.0.11" Condition="'$(TargetFramework)' == 'net7.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.4" Condition="'$(TargetFramework)' == 'net8.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
+    <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Build.Framework" Version="18.13.1" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="5.12.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeCoverage" Version="18.13.0" />
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient.Extensions.Abstractions" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient.Internal.Logging" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient.SNI" Version="8.0.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient.SNI.runtime" Version="8.0.0" />
     <PackageVersion Include="Microsoft.DotNet.ApiCompat.Task" Version="11.0.101" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Analyzers" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="3.1.32" Condition="'$(TargetFramework)' == 'net461' or '$(TargetFramework)' == 'net462' or '$(TargetFramework)' == 'net463' or '$(TargetFramework)' == 'net47' or '$(TargetFramework)' == 'net471' or '$(TargetFramework)' == 'net472' or '$(TargetFramework)' == 'net48' or '$(TargetFramework)' == 'net481' or '$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.32" Condition="'$(TargetFramework)' == 'net461' or '$(TargetFramework)' == 'net462' or '$(TargetFramework)' == 'net463' or '$(TargetFramework)' == 'net47' or '$(TargetFramework)' == 'net471' or '$(TargetFramework)' == 'net472' or '$(TargetFramework)' == 'net48' or '$(TargetFramework)' == 'net481' or '$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.AmbientMetadata.Application" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Caching.SqlServer" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Compliance.Abstractions" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Compliance.Redaction" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.CommandLine" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.AutoActivation" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.ExceptionSummarization" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Features" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.FileProviders.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.FileProviders.Physical" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.FileSystemGlobbing" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Diagnostics" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.Http.Polly" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Identity.Stores" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.EventLog" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.EventSource" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.ObjectPool" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Primitives" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Resilience" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Telemetry" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.Telemetry.Abstractions" Version="11.1.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Abstractions" Version="8.25.0" />
     <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Logging" Version="8.25.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Protocols" Version="8.25.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
+    <PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
+    <PackageVersion Include="Microsoft.Net.Http.Headers" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.NET.StringTools" Version="18.13.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Microsoft.NETCore.Platforms" Version="7.0.4" />
-    <PackageVersion Include="Microsoft.OpenApi" Version="2.13.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Microsoft.OpenApi" Version="3.11.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="Microsoft.SqlServer.Server" Version="1.0.0" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.Telemetry" Version="2.5.3" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport.Abstractions" Version="2.5.3" />
+    <PackageVersion Include="Microsoft.Testing.Platform" Version="2.5.3" />
+    <PackageVersion Include="Microsoft.Testing.Platform.MSBuild" Version="2.5.3" />
+    <PackageVersion Include="Microsoft.TestPlatform.ObjectModel" Version="18.13.0" />
     <PackageVersion Include="Microsoft.TestPlatform.TestHost" Version="18.13.0" />
     <PackageVersion Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
+    <PackageVersion Include="Microsoft.VisualStudio.SolutionPersistence" Version="1.0.52" />
     <PackageVersion Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" />
+    <PackageVersion Include="Microsoft.Win32.Registry" Version="5.0.0" />
+    <PackageVersion Include="MimeKit.Core" Version="5.1.0" />
+    <PackageVersion Include="MongoDB.Bson" Version="3.14.1" />
     <PackageVersion Include="MongoDB.Driver" Version="3.14.1" />
+    <PackageVersion Include="Mono.Cecil" Version="0.11.6" />
+    <PackageVersion Include="Mono.TextTemplating" Version="3.0.0" />
     <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
     <PackageVersion Include="NetFabric.Hyperlinq.Analyzer" Version="2.3.0" />
+    <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
+    <PackageVersion Include="NetTopologySuite.IO.PostGis" Version="2.1.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="Newtonsoft.Json.Bson" Version="1.0.3" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.4" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
     <PackageVersion Include="NPOI" Version="2.8.1" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Nullable.Extended.Analyzer" Version="1.19.0" />
+    <PackageVersion Include="OpenIddict" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Abstractions" Version="7.10.1" />
     <PackageVersion Include="OpenIddict.AspNetCore" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Client" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Client.AspNetCore" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Client.DataProtection" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Client.SystemIntegration" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Client.SystemNetHttp" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Client.WebIntegration" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Core" Version="7.10.1" />
     <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.EntityFrameworkCore.Models" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Server" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Server.AspNetCore" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Server.DataProtection" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Validation" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Validation.AspNetCore" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Validation.DataProtection" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Validation.ServerIntegration" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.Validation.SystemNetHttp" Version="7.10.1" />
     <PackageVersion Include="Polly" Version="8.9.1" />
+    <PackageVersion Include="Polly.Core" Version="8.9.1" />
+    <PackageVersion Include="Polly.Extensions" Version="8.9.1" />
+    <PackageVersion Include="Polly.Extensions.Http" Version="3.0.0" />
+    <PackageVersion Include="Polly.RateLimiting" Version="8.9.1" />
+    <PackageVersion Include="prometheus-net" Version="8.2.1" />
     <PackageVersion Include="prometheus-net.AspNetCore" Version="8.2.1" />
     <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
     <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
+    <PackageVersion Include="runtime.native.System.Data.SqlClient.sni" Version="4.7.0" />
+    <PackageVersion Include="runtime.win-arm64.runtime.native.System.Data.SqlClient.sni" Version="4.4.0" />
+    <PackageVersion Include="runtime.win-x64.runtime.native.System.Data.SqlClient.sni" Version="4.4.0" />
+    <PackageVersion Include="runtime.win-x86.runtime.native.System.Data.SqlClient.sni" Version="4.4.0" />
     <PackageVersion Include="Scrutor" Version="7.0.0" />
+    <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Formatting.Compact" Version="3.1.0" />
     <PackageVersion Include="Serilog.Settings.Configuration" Version="11.0.1" />
     <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
+    <PackageVersion Include="Serilog.Sinks.Debug" Version="3.0.1" />
     <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
     <PackageVersion Include="Serilog.Sinks.MSSqlServer" Version="10.0.1" />
     <PackageVersion Include="SerilogAnalyzer" Version="0.15.0" />
+    <PackageVersion Include="SharpZipLib" Version="1.4.2" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="SSH.NET" Version="2026.0.1" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Filters" Version="10.0.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Filters" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Filters.Abstractions" Version="10.0.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Filters.Abstractions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Newtonsoft" Version="10.0.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Newtonsoft" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Swagger" Version="10.3.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.Swagger" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.3.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" Condition="'$(TargetFramework)' == 'net10.0'" />
-    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="System.Buffers" Version="4.6.1" />
     <PackageVersion Include="System.CodeDom" Version="11.0.1" />
+    <PackageVersion Include="System.Collections.Immutable" Version="8.0.0" />
     <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
     <PackageVersion Include="System.Composition" Version="11.0.1" />
     <PackageVersion Include="System.Composition.AttributedModel" Version="11.0.1" />
@@ -181,21 +245,196 @@
     <PackageVersion Include="System.Composition.Runtime" Version="11.0.1" />
     <PackageVersion Include="System.Composition.TypedParts" Version="11.0.1" />
     <PackageVersion Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
+    <PackageVersion Include="System.Data.Common" Version="4.3.0" />
     <PackageVersion Include="System.Data.SqlClient" Version="4.9.1" />
+    <PackageVersion Include="System.Diagnostics.DiagnosticSource" Version="11.0.1" />
     <PackageVersion Include="System.DirectoryServices" Version="11.0.1" />
     <PackageVersion Include="System.DirectoryServices.Protocols" Version="11.0.1" />
     <PackageVersion Include="System.Formats.Asn1" Version="11.0.1" />
     <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+    <PackageVersion Include="System.IO" Version="4.3.0" />
+    <PackageVersion Include="System.IO.Compression" Version="4.3.0" />
+    <PackageVersion Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
+    <PackageVersion Include="System.IO.Hashing" Version="11.0.1" />
+    <PackageVersion Include="System.IO.Pipelines" Version="11.0.1" />
+    <PackageVersion Include="System.Memory" Version="4.6.3" />
+    <PackageVersion Include="System.Net.Http" Version="4.3.4" />
+    <PackageVersion Include="System.Numerics.Vectors" Version="4.6.1" />
+    <PackageVersion Include="System.Private.ServiceModel" Version="4.10.3" />
+    <PackageVersion Include="System.Reflection.Emit" Version="4.7.0" />
+    <PackageVersion Include="System.Reflection.Emit.ILGeneration" Version="4.7.0" />
+    <PackageVersion Include="System.Reflection.Emit.Lightweight" Version="4.7.0" />
+    <PackageVersion Include="System.Reflection.TypeExtensions" Version="4.7.0" />
+    <PackageVersion Include="System.Runtime" Version="4.3.1" />
+    <PackageVersion Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
     <PackageVersion Include="System.Runtime.Extensions" Version="4.3.1" />
+    <PackageVersion Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" />
+    <PackageVersion Include="System.Runtime.Loader" Version="4.3.0" />
+    <PackageVersion Include="System.Security.Cryptography.Algorithms" Version="4.3.1" />
+    <PackageVersion Include="System.Security.Cryptography.Cng" Version="5.0.0" />
+    <PackageVersion Include="System.Security.Cryptography.Encoding" Version="4.3.0" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageVersion Include="System.Security.Cryptography.Primitives" Version="4.3.0" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
+    <PackageVersion Include="System.Security.Cryptography.X509Certificates" Version="4.3.2" />
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" />
-    <PackageVersion Include="System.Security.Permissions" Version="11.0.1" />
+    <PackageVersion Include="System.Security.Principal.Windows" Version="5.0.0" />
+    <PackageVersion Include="System.ServiceModel.Http" Version="4.10.3" />
+    <PackageVersion Include="System.ServiceModel.Primitives" Version="4.10.3" />
     <PackageVersion Include="System.Text.Encoding.CodePages" Version="11.0.1" />
     <PackageVersion Include="System.Text.Encodings.Web" Version="11.0.1" />
     <PackageVersion Include="System.Text.Json" Version="11.0.1" />
-    <PackageVersion Include="Unchase.Swashbuckle.AspNetCore.Extensions" Version="2.7.1" />
+    <PackageVersion Include="System.Threading.Channels" Version="11.0.1" />
+    <PackageVersion Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
+    <PackageVersion Include="System.ValueTuple" Version="4.6.2" />
+    <PackageVersion Include="xunit.analyzers" Version="2.4.0" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.assert" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.common" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.core.mtp-v2" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.runner.common" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.runner.inproc.console" Version="4.0.4" />
+    <PackageVersion Include="ZString" Version="2.6.0" />
+  </ItemGroup>
+
+  <!-- .NET 10 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.OpenApi" Version="2.13.1" />
+    <PackageVersion Include="Npgsql" Version="10.0.4" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="10.0.4" />
+    <PackageVersion Include="Npgsql.NetTopologySuite" Version="10.0.4" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Filters" Version="10.0.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Filters.Abstractions" Version="10.0.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Newtonsoft" Version="10.3.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Swagger" Version="10.3.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.3.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+  </ItemGroup>
+
+  <!-- .NET 11 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageVersion Include="EFCore.NamingConventions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.OpenApi" Version="3.11.1" />
+    <PackageVersion Include="Npgsql" Version="11.0.0" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" Version="11.0.0" />
+    <PackageVersion Include="Npgsql.NetTopologySuite" Version="11.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Filters" Version="11.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Filters.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Newtonsoft" Version="11.0.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.Swagger" Version="11.0.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" />
+    <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- .NET 10 y .NET 11 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'">
+    <PackageVersion Include="Azure.Core" Version="1.65.0" />
+    <PackageVersion Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.10.0" />
+    <PackageVersion Include="DnsClient" Version="1.8.0" />
+    <PackageVersion Include="Elastic.Esql" Version="0.12.0" />
+    <PackageVersion Include="ExtendedNumerics.BigDecimal" Version="3004.0.1.330" />
+    <PackageVersion Include="FluentValidation" Version="12.2.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageVersion Include="Microsoft.DotNet.PlatformAbstractions" Version="3.1.6" />
+    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
+    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
+    <PackageVersion Include="OpenTelemetry" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Api" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Api.ProviderBuilderExtensions" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.18.0" />
+    <PackageVersion Include="OpenTelemetry.PersistentStorage.Abstractions" Version="1.1.1" />
+    <PackageVersion Include="OpenTelemetry.PersistentStorage.FileSystem" Version="1.1.1" />
+    <PackageVersion Include="Pipelines.Sockets.Unofficial" Version="2.3.1" />
+    <PackageVersion Include="Respite" Version="3.5.0" />
+    <PackageVersion Include="SharpCompress" Version="0.50.12" />
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
+    <PackageVersion Include="Snappier" Version="1.3.3" />
+    <PackageVersion Include="StackExchange.Redis" Version="3.5.0" />
+    <PackageVersion Include="System.ClientModel" Version="1.17.0" />
+    <PackageVersion Include="System.Diagnostics.EventLog" Version="11.0.1" />
+    <PackageVersion Include="System.Memory.Data" Version="11.0.1" />
+    <PackageVersion Include="System.Security.AccessControl" Version="6.0.1" />
+    <PackageVersion Include="System.ServiceProcess.ServiceController" Version="11.0.1" />
+    <PackageVersion Include="System.Threading.RateLimiting" Version="11.0.1" />
+    <PackageVersion Include="ZstdSharp.Port" Version="0.9.1" />
+  </ItemGroup>
+
+  <!-- Targets heredados: .NET Framework 4.6.2+ y .NET Standard 2.0/2.1 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'net47' Or '$(TargetFramework)' == 'net471' Or '$(TargetFramework)' == 'net472' Or '$(TargetFramework)' == 'net48' Or '$(TargetFramework)' == 'net481' Or '$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageVersion Include="Azure.Core" Version="1.65.0" />
+    <PackageVersion Include="Elastic.Esql" Version="0.12.0" />
+    <PackageVersion Include="ExtendedNumerics.BigDecimal" Version="2025.1005.0.264" />
+    <PackageVersion Include="FluentValidation" Version="11.12.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.12.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="3.1.32" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="3.1.32" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="3.1.32" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.32" />
+    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
+    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
+    <PackageVersion Include="Npgsql" Version="8.0.9" />
+    <PackageVersion Include="Pipelines.Sockets.Unofficial" Version="2.3.1" />
+    <PackageVersion Include="SkiaSharp" Version="3.119.4" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.4" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="3.119.4" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="3.119.4" />
+    <PackageVersion Include="StackExchange.Redis" Version="2.13.23" />
+    <PackageVersion Include="System.ClientModel" Version="1.17.0" />
+    <PackageVersion Include="System.Diagnostics.EventLog" Version="8.0.2" />
+    <PackageVersion Include="System.Memory.Data" Version="10.0.16" />
+    <PackageVersion Include="System.Net.ServerSentEvents" Version="10.0.10" />
+    <PackageVersion Include="System.Security.AccessControl" Version="6.0.1" />
+    <PackageVersion Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+    <PackageVersion Include="System.Threading.RateLimiting" Version="10.0.16" />
+  </ItemGroup>
+
+  <!-- Targets heredados modernos: .NET Framework 4.7.2+ y .NET Standard 2.1 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472' Or '$(TargetFramework)' == 'net48' Or '$(TargetFramework)' == 'net481' Or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageVersion Include="DnsClient" Version="1.8.0" />
+    <PackageVersion Include="SharpCompress" Version="0.50.12" />
+    <PackageVersion Include="Snappier" Version="1.3.3" />
+    <PackageVersion Include="ZstdSharp.Port" Version="0.9.1" />
+  </ItemGroup>
+
+  <!-- .NET Standard 2.0/2.1 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageVersion Include="Microsoft.DotNet.PlatformAbstractions" Version="1.1.9" />
   </ItemGroup>
 </Project>

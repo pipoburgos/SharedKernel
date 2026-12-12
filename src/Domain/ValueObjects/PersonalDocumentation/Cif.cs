@@ -1,30 +1,31 @@
 ﻿namespace SharedKernel.Domain.ValueObjects.PersonalDocumentation;
 
-/// <summary> CIF </summary>
+/// <summary> Represents a Spanish CIF value. </summary>
 public class Cif : ValueObject<Cif>
 {
-    /// <summary> </summary>
-    protected Cif() { }
-
-    /// <summary> </summary>
+    /// <summary> Initializes a CIF with a value. </summary>
+    /// <param name="value">The CIF value.</param>
     public Cif(string value)
     {
         Value = value;
     }
 
-    /// <summary> </summary>
+    /// <summary> Initializes a CIF for framework use. </summary>
+    protected Cif() { }
+
+    /// <summary> Creates a CIF from the specified value. </summary>
+    /// <param name="value">The CIF value.</param>
+    /// <returns>The created CIF.</returns>
     public static Cif Create(string value)
     {
         return new Cif(value);
     }
 
-    /// <summary> CIF value. </summary>
+    /// <summary> Gets the CIF value. </summary>
     public string Value { get; private set; } = null!;
 
-    /// <summary>
-    /// Validate cif value.
-    /// </summary>
-    /// <returns></returns>
+    /// <summary> Indicates whether the CIF value is valid. </summary>
+    /// <returns><see langword="true"/> when the CIF is valid; otherwise, <see langword="false"/>.</returns>
     public bool IsValid()
     {
         if (string.IsNullOrEmpty(Value))

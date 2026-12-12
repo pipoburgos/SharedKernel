@@ -1,19 +1,19 @@
 <Project>
   <ItemGroup>
-	<PackageReference Include="AsyncFixer" Version="2.1.*" PrivateAssets="all" />
-	<PackageReference Include="IDisposableAnalyzers" Version="4.*" PrivateAssets="all" />
-	<PackageReference Include="Meziantou.Analyzer" Version="3.*" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.AspNetCore.Components.Analyzers" Version="11.*" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.*" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.*" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.*" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.DotNet.ApiCompat.Task" Version="11.*" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.*" PrivateAssets="all" />
-	<PackageReference Include="NetFabric.Hyperlinq.Analyzer" Version="2.*" PrivateAssets="all" />
-	<PackageReference Include="Nullable.Extended.Analyzer" Version="1.*" PrivateAssets="all" />
-	<PackageReference Include="Roslynator.Analyzers" Version="5.*" PrivateAssets="all" />
-	<PackageReference Include="SerilogAnalyzer" Version="0.15.*" PrivateAssets="all" />
-	<PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.*" PrivateAssets="all" />
-	<PackageReference Include="StyleCop.Analyzers" Version="1.3.*-*" PrivateAssets="all" />
+	<PackageReference Include="AsyncFixer" PrivateAssets="all" />
+	<PackageReference Include="IDisposableAnalyzers" PrivateAssets="all" />
+	<PackageReference Include="Meziantou.Analyzer" PrivateAssets="all" />
+	<PackageReference Include="Microsoft.AspNetCore.Components.Analyzers" PrivateAssets="all" />
+	<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+	<PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+	<PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" PrivateAssets="all" />
+	<PackageReference Include="Microsoft.DotNet.ApiCompat.Task" PrivateAssets="all" />
+	<PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" PrivateAssets="all" />
+	<PackageReference Include="NetFabric.Hyperlinq.Analyzer" PrivateAssets="all" />
+	<PackageReference Include="Nullable.Extended.Analyzer" PrivateAssets="all" />
+	<PackageReference Include="Roslynator.Analyzers" PrivateAssets="all" />
+	<PackageReference Include="SerilogAnalyzer" PrivateAssets="all" />
+	<PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
+	<PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
   </ItemGroup>
 </Project>

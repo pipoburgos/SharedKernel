@@ -28,7 +28,7 @@ public static class ServiceCollectionExtensions
         where TRole : IdentityRole<Guid>
     {
         return services
-            .AddSharedKernelCustomIdentity<TDbContext, TUser, TRole>(configuration, encryptionKey, configureOptions)
+            .AddSharedKernelCustomIdentity<TDbContext, TUser, TRole>(configuration, configureOptions)
             .Configure<DbContextOptions<TDbContext>>(options =>
             {
                 var builder = new DbContextOptionsBuilder<TDbContext>(options);

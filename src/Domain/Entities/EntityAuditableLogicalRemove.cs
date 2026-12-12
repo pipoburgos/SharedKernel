@@ -15,7 +15,6 @@ public abstract class EntityAuditableLogicalRemove<TId> : EntityAuditable<TId>, 
     /// <summary> . </summary>
     public DateTime? DeletedAt { get; private set; }
 
-
     /// <summary> . </summary>
     public virtual void Delete(DateTime deletedAt, Guid userId)
     {

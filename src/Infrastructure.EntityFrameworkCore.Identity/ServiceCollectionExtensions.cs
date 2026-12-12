@@ -25,7 +25,7 @@ public static class ServiceCollectionExtensions
 {
     /// <summary> . </summary>
     public static IServiceCollection AddSharedKernelCustomIdentity<TDbContext, TUser, TRole>(this IServiceCollection services,
-        IConfiguration configuration, string encryptionKey, Action<IdentityOptions>? configureOptions = null)
+        IConfiguration configuration, Action<IdentityOptions>? configureOptions = null)
         where TDbContext : IdentityDbContext<TUser, TRole, Guid>, IDataProtectionKeyContext, IAuthUnitOfWork
         where TUser : IdentityUser<Guid>, new()
         where TRole : IdentityRole<Guid>

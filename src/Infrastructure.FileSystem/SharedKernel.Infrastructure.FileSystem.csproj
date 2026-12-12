@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DistributedLock.FileSystem" Version="1.0.3" />
+    <PackageReference Include="DistributedLock.FileSystem" />
   </ItemGroup>
 
   <ItemGroup>

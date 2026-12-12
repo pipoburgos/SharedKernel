@@ -8,8 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MassTransit" Version="9.3.0" />
-    <PackageReference Include="System.Text.Json" Version="11.0.*" />
+    <PackageReference Include="MassTransit" />
   </ItemGroup>
 
   <ItemGroup>
