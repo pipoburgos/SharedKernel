@@ -55,7 +55,7 @@ jobs:
 
       - name: Pack
         if: runner.os == 'Linux'
-        run: dotnet pack --configuration Release --no-restore -ignore:.sln,.dcproj ./SharedKernel.slnx
+        run: dotnet pack --configuration Release --no-restore -ignore:.sln,.dcproj ./SharedKernel.slnx -p:CentralPackageTransitivePinningEnabled=false
 
       - name: Prepare artifact folder
         if: runner.os == 'Linux'

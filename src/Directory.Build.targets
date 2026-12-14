@@ -1,19 +1,19 @@
 <Project>
   <ItemGroup>
-	<PackageReference Include="AsyncFixer" PrivateAssets="all" />
-	<PackageReference Include="IDisposableAnalyzers" PrivateAssets="all" />
-	<PackageReference Include="Meziantou.Analyzer" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.AspNetCore.Components.Analyzers" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.DotNet.ApiCompat.Task" PrivateAssets="all" />
-	<PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" PrivateAssets="all" />
-	<PackageReference Include="NetFabric.Hyperlinq.Analyzer" PrivateAssets="all" />
-	<PackageReference Include="Nullable.Extended.Analyzer" PrivateAssets="all" />
-	<PackageReference Include="Roslynator.Analyzers" PrivateAssets="all" />
-	<PackageReference Include="SerilogAnalyzer" PrivateAssets="all" />
-	<PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
-	<PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
+	  <PackageReference Include="AsyncFixer" PrivateAssets="all" />
+	  <PackageReference Include="IDisposableAnalyzers" PrivateAssets="all" />
+	  <PackageReference Include="Meziantou.Analyzer" PrivateAssets="all" />
+	  <PackageReference Include="Microsoft.AspNetCore.Components.Analyzers" PrivateAssets="all" />
+	  <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+	  <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+	  <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" PrivateAssets="all" />
+	  <PackageReference Include="Microsoft.DotNet.ApiCompat.Task" PrivateAssets="all" />
+	  <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" PrivateAssets="all" />
+	  <PackageReference Include="NetFabric.Hyperlinq.Analyzer" PrivateAssets="all" />
+	  <PackageReference Include="Nullable.Extended.Analyzer" PrivateAssets="all" />
+	  <PackageReference Include="Roslynator.Analyzers" PrivateAssets="all" />
+	  <PackageReference Include="SerilogAnalyzer" PrivateAssets="all" />
+	  <PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
+	  <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" />
   </ItemGroup>
 </Project>

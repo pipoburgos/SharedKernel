@@ -22,7 +22,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddSharedKernelEntityFramework<TDbContext>(this IServiceCollection services,
         ServiceLifetime serviceLifetime) where TDbContext : EntityFrameworkDbContext
     {
-#if !NET6_0_OR_GREATER
+#if NETFRAMEWORK || NETSTANDARD2_0
         services.AddTransient(typeof(IDbContextFactory<>), typeof(DbContextFactory<>));
 #else
         services.AddDbContextFactory<TDbContext>(lifetime: ServiceLifetime.Scoped);

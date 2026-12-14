@@ -1,4 +1,4 @@
-﻿#if !NET6_0_OR_GREATER
+﻿#if NETFRAMEWORK || NETSTANDARD2_0
 namespace SharedKernel.Infrastructure.EntityFrameworkCore.Data.DbContexts;
 
 /// <summary>
