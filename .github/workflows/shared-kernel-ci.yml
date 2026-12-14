@@ -53,11 +53,6 @@ jobs:
         if: runner.os == 'Linux'
         run: dotnet test --configuration Release --no-build --no-restore --verbosity normal ./SharedKernel.slnx --filter "FullyQualifiedName!~SharedKernel.Testing"
 
-      - name: Verify property
-        if: runner.os == 'Linux'
-        run: |
-          run: dotnet msbuild ./src/Infrastructure.EntityFrameworkCore.SqlServer/Infrastructure.EntityFrameworkCore.SqlServer.csproj -getProperty:CentralPackageTransitivePinningEnabled
-
       - name: Pack
         if: runner.os == 'Linux'
         run: dotnet pack ./SharedKernel.slnx --configuration Release --no-restore
