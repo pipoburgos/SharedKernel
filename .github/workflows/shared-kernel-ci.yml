@@ -32,7 +32,7 @@ jobs:
           dotnet-version: "11.0.x"
 
       - name: Install dependencies
-        run: dotnet restore ./SharedKernel.slnx
+        run: dotnet restore ./SharedKernel.slnx -p:CentralPackageTransitivePinningEnabled=false
 
       - name: Build
         run: dotnet build --configuration Release --no-restore --verbosity normal ./SharedKernel.slnx
@@ -53,9 +53,14 @@ jobs:
         if: runner.os == 'Linux'
         run: dotnet test --configuration Release --no-build --no-restore --verbosity normal ./SharedKernel.slnx --filter "FullyQualifiedName!~SharedKernel.Testing"
 
+      - name: Verify property
+        if: runner.os == 'Linux'
+        run: |
+          run: dotnet msbuild ./src/Infrastructure.EntityFrameworkCore.SqlServer/Infrastructure.EntityFrameworkCore.SqlServer.csproj -getProperty:CentralPackageTransitivePinningEnabled
+
       - name: Pack
         if: runner.os == 'Linux'
-        run: dotnet pack --configuration Release --no-restore -ignore:.sln,.dcproj ./SharedKernel.slnx -p:CentralPackageTransitivePinningEnabled=false
+        run: dotnet pack ./SharedKernel.slnx --configuration Release --no-restore
 
       - name: Prepare artifact folder
         if: runner.os == 'Linux'
