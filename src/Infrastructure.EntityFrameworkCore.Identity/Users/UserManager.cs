@@ -158,8 +158,12 @@ public class UserManager : IUserManager
     public async Task ChangeUserLockoutEndDate(Guid id, DateTime? lockoutEndDate, CancellationToken cancellationToken = default)
     {
         var applicationUser = await GetUser(id);
-        var result = await _userManager.SetLockoutEndDateAsync(applicationUser, DateTimeOffset.MaxValue);
+        var result = await _userManager.SetLockoutEnabledAsync(applicationUser, false);
+
         Validate(result);
+
+        var result2 = await _userManager.SetLockoutEndDateAsync(applicationUser, DateTimeOffset.MaxValue);
+        Validate(result2);
     }
 
     /// <summary> . </summary>

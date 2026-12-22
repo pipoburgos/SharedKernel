@@ -34,7 +34,8 @@
     <PackageVersion Include="AspNetCore.Reporting" Version="2.1.0" />
     <PackageVersion Include="AspNetCore.ReportingServices" Version="2.1.1" />
     <PackageVersion Include="AsyncFixer" Version="2.1.0" />
-    <PackageVersion Include="AsyncKeyedLock" Version="8.1.7" />
+    <PackageVersion Include="AsyncKeyedLock" Version="9.0.0" />
+    <PackageVersion Include="Azure.Core" Version="1.65.1" />
     <PackageVersion Include="Azure.Identity" Version="1.21.0" />
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
@@ -49,21 +50,21 @@
     <PackageVersion Include="DistributedLock.Redis" Version="1.1.1" />
     <PackageVersion Include="DistributedLock.SqlServer" Version="1.0.7" />
     <PackageVersion Include="DotNetDBF" Version="7.0.1" />
-    <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="9.6.1" />
+    <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="9.6.2" />
     <PackageVersion Include="Elastic.Transport" Version="8.0.1" />
     <PackageVersion Include="Enums.NET" Version="5.0.0" />
     <PackageVersion Include="ExtendedNumerics.BigDecimal" Version="3004.0.1.330" />
-    <PackageVersion Include="FluentAssertions" Version="8.11.0" />
+    <PackageVersion Include="FluentAssertions" Version="8.12.1" />
     <PackageVersion Include="Humanizer.Core" Version="3.0.10" />
     <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
-    <PackageVersion Include="itext" Version="9.8.1.1" />
-    <PackageVersion Include="itext.bouncy-castle-adapter" Version="9.8.1.1" />
-    <PackageVersion Include="itext.commons" Version="9.8.1.1" />
-    <PackageVersion Include="MailKit" Version="5.1.0" />
-    <PackageVersion Include="MassTransit" Version="9.3.0" />
-    <PackageVersion Include="MassTransit.Abstractions" Version="9.3.0" />
+    <PackageVersion Include="itext" Version="9.8.2" />
+    <PackageVersion Include="itext.bouncy-castle-adapter" Version="9.8.2" />
+    <PackageVersion Include="itext.commons" Version="9.8.2" />
+    <PackageVersion Include="MailKit" Version="5.2.0" />
+    <PackageVersion Include="MassTransit" Version="9.3.1" />
+    <PackageVersion Include="MassTransit.Abstractions" Version="9.3.1" />
     <PackageVersion Include="MathNet.Numerics.Signed" Version="5.0.0" />
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.355" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.359" />
     <PackageVersion Include="MicroElements.AspNetCore.OpenApi.FluentValidation" Version="7.3.3" />
     <PackageVersion Include="MicroElements.IsExternalInit" Version="1.1.0" />
     <PackageVersion Include="MicroElements.OpenApi.FluentValidation" Version="7.3.3" />
@@ -82,14 +83,14 @@
     <PackageVersion Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
     <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Build.Framework" Version="18.13.1" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.12.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="5.12.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeCoverage" Version="18.13.0" />
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageVersion Include="Microsoft.Data.SqlClient.Extensions.Abstractions" Version="8.0.0" />
@@ -172,9 +173,9 @@
     <PackageVersion Include="Microsoft.VisualStudio.SolutionPersistence" Version="1.0.52" />
     <PackageVersion Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" />
     <PackageVersion Include="Microsoft.Win32.Registry" Version="5.0.0" />
-    <PackageVersion Include="MimeKit.Core" Version="5.1.0" />
-    <PackageVersion Include="MongoDB.Bson" Version="3.14.1" />
-    <PackageVersion Include="MongoDB.Driver" Version="3.14.1" />
+    <PackageVersion Include="MimeKit.Core" Version="5.2.0" />
+    <PackageVersion Include="MongoDB.Bson" Version="3.14.2" />
+    <PackageVersion Include="MongoDB.Driver" Version="3.14.2" />
     <PackageVersion Include="Mono.Cecil" Version="0.11.6" />
     <PackageVersion Include="Mono.TextTemplating" Version="3.0.0" />
     <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
@@ -183,7 +184,7 @@
     <PackageVersion Include="NetTopologySuite.IO.PostGis" Version="2.1.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="Newtonsoft.Json.Bson" Version="1.0.3" />
-    <PackageVersion Include="NPOI" Version="2.8.1" />
+    <PackageVersion Include="NPOI" Version="2.8.2" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="Nullable.Extended.Analyzer" Version="1.19.0" />
     <PackageVersion Include="OpenIddict" Version="7.10.1" />
@@ -213,7 +214,7 @@
     <PackageVersion Include="Polly.RateLimiting" Version="8.9.1" />
     <PackageVersion Include="prometheus-net" Version="8.2.1" />
     <PackageVersion Include="prometheus-net.AspNetCore" Version="8.2.1" />
-    <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
+    <PackageVersion Include="RabbitMQ.Client" Version="7.3.1" />
     <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
     <PackageVersion Include="runtime.native.System.Data.SqlClient.sni" Version="4.7.0" />
     <PackageVersion Include="runtime.win-arm64.runtime.native.System.Data.SqlClient.sni" Version="4.4.0" />
@@ -238,10 +239,10 @@
     <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.159.0" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="SSH.NET" Version="2026.0.1" />
-    <PackageVersion Include="StackExchange.Redis" Version="3.5.0" />
+    <PackageVersion Include="StackExchange.Redis" Version="3.6.0" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
     <PackageVersion Include="System.Buffers" Version="4.6.1" />
-    <PackageVersion Include="System.ClientModel" Version="1.17.1" />
+    <PackageVersion Include="System.ClientModel" Version="1.18.0" />
     <PackageVersion Include="System.CodeDom" Version="11.0.1" />
     <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
     <PackageVersion Include="System.ComponentModel.Annotations" Version="5.0.0" />
@@ -307,6 +308,8 @@
     <PackageVersion Include="xunit.v3.runner.common" Version="4.0.4" />
     <PackageVersion Include="xunit.v3.runner.inproc.console" Version="4.0.4" />
     <PackageVersion Include="ZString" Version="2.6.0" />
+    <PackageVersion Include="Microsoft.Identity.Client" Version="4.94.0" />
+    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.94.0" />
   </ItemGroup>
 
   <!-- .NET 10 -->
@@ -337,6 +340,7 @@
     <PackageVersion Include="Swashbuckle.AspNetCore.Swagger" Version="10.3.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.3.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+    
   </ItemGroup>
 
   <!-- .NET 11 -->
@@ -371,15 +375,13 @@
 
   <!-- .NET 10 y .NET 11 -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net11.0'">
-    <PackageVersion Include="Azure.Core" Version="1.65.0" />
     <PackageVersion Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.10.0" />
     <PackageVersion Include="DnsClient" Version="1.8.0" />
     <PackageVersion Include="Elastic.Esql" Version="0.12.0" />
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageVersion Include="Microsoft.DotNet.PlatformAbstractions" Version="3.1.6" />
-    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
-    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
+    
     <PackageVersion Include="OpenTelemetry" Version="1.22.0" />
     <PackageVersion Include="OpenTelemetry.Api" Version="1.22.0" />
     <PackageVersion Include="OpenTelemetry.Api.ProviderBuilderExtensions" Version="1.22.0" />
@@ -387,7 +389,7 @@
     <PackageVersion Include="OpenTelemetry.PersistentStorage.Abstractions" Version="1.3.0" />
     <PackageVersion Include="OpenTelemetry.PersistentStorage.FileSystem" Version="1.3.0" />
     <PackageVersion Include="Pipelines.Sockets.Unofficial" Version="2.3.1" />
-    <PackageVersion Include="Respite" Version="3.5.0" />
+    <PackageVersion Include="Respite" Version="3.6.0" />
     <PackageVersion Include="SharpCompress" Version="1.0.0" />
     <PackageVersion Include="Snappier" Version="1.3.3" />
     
@@ -396,11 +398,13 @@
     <PackageVersion Include="System.Security.AccessControl" Version="6.0.1" />
     <PackageVersion Include="System.Threading.RateLimiting" Version="11.0.1" />
     <PackageVersion Include="ZstdSharp.Port" Version="0.9.1" />
+
+    <PackageVersion Include="Microsoft.NETCore.Targets" Version="5.0.0" />
   </ItemGroup>
 
   <!-- Targets heredados: .NET Framework 4.6.2+ y .NET Standard 2.0/2.1 -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net462' Or '$(TargetFramework)' == 'net47' Or '$(TargetFramework)' == 'net471' Or '$(TargetFramework)' == 'net472' Or '$(TargetFramework)' == 'net48' Or '$(TargetFramework)' == 'net481' Or '$(TargetFramework)' == 'netstandard2.0'">
-    <PackageVersion Include="Azure.Core" Version="1.65.0" />
+    
     <PackageVersion Include="Elastic.Esql" Version="0.12.0" />
     <PackageVersion Include="FluentValidation" Version="11.12.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.12.0" />
@@ -408,8 +412,6 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="3.1.32" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="3.1.32" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.32" />
-    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
-    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
     <PackageVersion Include="Npgsql" Version="8.0.9" />
     <PackageVersion Include="Pipelines.Sockets.Unofficial" Version="2.3.1" />
     <PackageVersion Include="System.Memory.Data" Version="11.0.1" />
@@ -419,7 +421,6 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
-    <PackageVersion Include="Azure.Core" Version="1.65.0" />
     <PackageVersion Include="Elastic.Esql" Version="0.12.0" />
     <PackageVersion Include="FluentValidation" Version="11.12.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.12.0" />
@@ -427,8 +428,6 @@
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Abstractions" Version="5.0.17" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="5.0.17" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.17" />
-    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
-    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
     <PackageVersion Include="Npgsql" Version="8.0.9" />
     <PackageVersion Include="Pipelines.Sockets.Unofficial" Version="2.3.1" />
     <PackageVersion Include="System.Memory.Data" Version="11.0.1" />
