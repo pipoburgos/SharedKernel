@@ -53,18 +53,18 @@
     <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="9.6.2" />
     <PackageVersion Include="Elastic.Transport" Version="8.0.1" />
     <PackageVersion Include="Enums.NET" Version="5.0.0" />
-    <PackageVersion Include="ExtendedNumerics.BigDecimal" Version="3004.0.1.330" />
+    <PackageVersion Include="ExtendedNumerics.BigDecimal" Version="3005.0.0.362" />
     <PackageVersion Include="FluentAssertions" Version="8.12.1" />
     <PackageVersion Include="Humanizer.Core" Version="3.0.10" />
     <PackageVersion Include="IDisposableAnalyzers" Version="4.0.8" />
     <PackageVersion Include="itext" Version="9.8.2" />
     <PackageVersion Include="itext.bouncy-castle-adapter" Version="9.8.2" />
     <PackageVersion Include="itext.commons" Version="9.8.2" />
-    <PackageVersion Include="MailKit" Version="5.2.0" />
+    <PackageVersion Include="MailKit" Version="5.2.1" />
     <PackageVersion Include="MassTransit" Version="9.3.1" />
     <PackageVersion Include="MassTransit.Abstractions" Version="9.3.1" />
     <PackageVersion Include="MathNet.Numerics.Signed" Version="5.0.0" />
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.359" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.366" />
     <PackageVersion Include="MicroElements.AspNetCore.OpenApi.FluentValidation" Version="7.3.3" />
     <PackageVersion Include="MicroElements.IsExternalInit" Version="1.1.0" />
     <PackageVersion Include="MicroElements.OpenApi.FluentValidation" Version="7.3.3" />
@@ -151,12 +151,12 @@
     <PackageVersion Include="Microsoft.Extensions.Resilience" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.Telemetry" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.Telemetry.Abstractions" Version="11.1.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Abstractions" Version="8.25.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.25.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Logging" Version="8.25.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Protocols" Version="8.25.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Abstractions" Version="8.26.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.26.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Logging" Version="8.26.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols" Version="8.26.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.26.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.26.0" />
     <PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
     <PackageVersion Include="Microsoft.Net.Http.Headers" Version="11.0.1" />
     <PackageVersion Include="Microsoft.NET.StringTools" Version="18.13.1" />
@@ -173,7 +173,7 @@
     <PackageVersion Include="Microsoft.VisualStudio.SolutionPersistence" Version="1.0.52" />
     <PackageVersion Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" />
     <PackageVersion Include="Microsoft.Win32.Registry" Version="5.0.0" />
-    <PackageVersion Include="MimeKit.Core" Version="5.2.0" />
+    <PackageVersion Include="MimeKit.Core" Version="5.2.1" />
     <PackageVersion Include="MongoDB.Bson" Version="3.14.2" />
     <PackageVersion Include="MongoDB.Driver" Version="3.14.2" />
     <PackageVersion Include="Mono.Cecil" Version="0.11.6" />
@@ -215,7 +215,7 @@
     <PackageVersion Include="prometheus-net" Version="8.2.1" />
     <PackageVersion Include="prometheus-net.AspNetCore" Version="8.2.1" />
     <PackageVersion Include="RabbitMQ.Client" Version="7.3.1" />
-    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.1" />
     <PackageVersion Include="runtime.native.System.Data.SqlClient.sni" Version="4.7.0" />
     <PackageVersion Include="runtime.win-arm64.runtime.native.System.Data.SqlClient.sni" Version="4.4.0" />
     <PackageVersion Include="runtime.win-x64.runtime.native.System.Data.SqlClient.sni" Version="4.4.0" />
@@ -260,7 +260,7 @@
     <PackageVersion Include="System.DirectoryServices" Version="11.0.1" />
     <PackageVersion Include="System.DirectoryServices.Protocols" Version="11.0.1" />
     <PackageVersion Include="System.Formats.Asn1" Version="11.0.1" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.26.0" />
     <PackageVersion Include="System.IO" Version="4.3.0" />
     <PackageVersion Include="System.IO.Compression" Version="4.3.0" />
     <PackageVersion Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />

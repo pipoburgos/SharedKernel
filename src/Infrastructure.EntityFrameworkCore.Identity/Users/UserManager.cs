@@ -128,16 +128,16 @@ public class UserManager : IUserManager
     /// <summary> . </summary>
     public virtual async Task RemoveAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var applicationUser = await GetUser(id);
+        //var applicationUser = await GetUser(id);
 
         await RemoveClaimsAsync(id, cancellationToken);
         await RemoveRolesAsync(id, cancellationToken);
 
-        var result = await _userManager.SetLockoutEnabledAsync(applicationUser, true);
-        Validate(result);
+        //var result = await _userManager.SetLockoutEnabledAsync(applicationUser, true);
+        //Validate(result);
 
-        var result2 = await _userManager.SetLockoutEndDateAsync(applicationUser, DateTimeOffset.MaxValue);
-        Validate(result2);
+        //var result2 = await _userManager.SetLockoutEndDateAsync(applicationUser, DateTimeOffset.MaxValue);
+        //Validate(result2);
     }
 
     public async Task ReactivateAsync(Guid id, IEnumerable<string> roles, IEnumerable<Claim> claims, CancellationToken cancellationToken = default)
